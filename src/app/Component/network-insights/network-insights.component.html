@@ -1,0 +1,27 @@
+<section class="panel">
+  <h3>Réseau & clients</h3>
+  <p class="panel-hint">
+    {{ rareIpCount | number }} IP uniques (1 hit) ·
+    {{ externalIpCount | number }} évén. hors réseau privé
+  </p>
+  <div class="split">
+    <div>
+      <h4>Localisations</h4>
+      <div class="chart-wrap">
+        <canvas id="locationsChart" aria-label="Localisations"></canvas>
+      </div>
+    </div>
+    <div>
+      <h4>Familles de clients</h4>
+      <div class="chart-wrap">
+        <canvas id="clientsChart" aria-label="Clients"></canvas>
+      </div>
+    </div>
+  </div>
+  <h4>IP les plus actives</h4>
+  <ul>
+    @for (ip of ips.slice(0, 6); track ip.label) {
+      <li><span>{{ ip.label }}</span><strong>{{ ip.count | number }}</strong></li>
+    }
+  </ul>
+</section>

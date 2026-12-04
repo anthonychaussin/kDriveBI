@@ -1,0 +1,54 @@
+<section class="panel">
+  <h3>Comportement & sécurité</h3>
+
+  <div class="stat-row print-block">
+    <div class="stat">
+      <span class="kpi__label">Jours ouvrés</span>
+      <div class="kpi__value kpi__value--sm">{{ weekdaySharePct }}%</div>
+      <div class="kpi__delta kpi__delta--flat">{{ weekdayCount | number }} vs {{ weekendCount | number }} week-end</div>
+    </div>
+    <div class="stat">
+      <span class="kpi__label">Sessions</span>
+      <div class="kpi__value kpi__value--sm">{{ sessionCount | number }}</div>
+      <div class="kpi__delta kpi__delta--flat">{{ avgActionsPerSession | number }} acts/session · {{ burstEventCount | number }} bursts ≤2s</div>
+    </div>
+    <div class="stat">
+      <span class="kpi__label">Corbeille / restore</span>
+      <div class="kpi__value kpi__value--sm">{{ trashCount | number }} / {{ restoreCount | number }}</div>
+      <div class="kpi__delta kpi__delta--flat">{{ shareCount | number }} partages · {{ aclCount | number }} ACL</div>
+    </div>
+    <div class="stat">
+      <span class="kpi__label">Users</span>
+      <div class="kpi__value kpi__value--sm">{{ recurringUserCount | number }}</div>
+      <div class="kpi__delta kpi__delta--flat">récurrents · {{ newUsers.length | number }} nouveaux · {{ inactiveUsers.length | number }} inactifs*</div>
+    </div>
+  </div>
+  <p class="footnote">* Nouveaux / inactifs = première ou dernière activité dans / hors fenêtre 30 j. relative à la fin du jeu filtré.</p>
+
+  <div class="columns print-block">
+    <div>
+      <h4>Fichiers les plus lus</h4>
+      <ul>
+        @for (f of topFilesRead.slice(0, 6); track f.label) {
+          <li><span [title]="f.label">{{ f.label }}</span><strong>{{ f.count | number }}</strong></li>
+        } @empty { <li class="empty">—</li> }
+      </ul>
+    </div>
+    <div>
+      <h4>Fichiers les plus partagés</h4>
+      <ul>
+        @for (f of topFilesShared.slice(0, 6); track f.label) {
+          <li><span [title]="f.label">{{ f.label }}</span><strong>{{ f.count | number }}</strong></li>
+        } @empty { <li class="empty">—</li> }
+      </ul>
+    </div>
+    <div>
+      <h4>Chemins multi-utilisateurs ({{ collabPathCount }})</h4>
+      <ul>
+        @for (f of multiUserPaths.slice(0, 6); track f.label) {
+          <li><span [title]="f.label">{{ f.label }}</span><strong>{{ f.count }} users</strong></li>
+        } @empty { <li class="empty">Pas de collab détectée</li> }
+      </ul>
+    </div>
+  </div>
+</section>

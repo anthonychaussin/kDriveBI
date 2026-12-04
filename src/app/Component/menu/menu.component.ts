@@ -1,8 +1,7 @@
 import {BreakpointObserver, Breakpoints} from '@angular/cdk/layout';
 import {Component, ElementRef, inject, ViewChild} from '@angular/core';
-import fs from 'node:fs';
 import {map, Observable, shareReplay} from 'rxjs';
-import {Activity} from '../../Model/activity';
+import {Activity, ActivityCsvRow} from '../../Model/activity';
 import {DataService} from '../../Service/data.service';
 import * as Papa from 'papaparse';
 
@@ -15,33 +14,28 @@ export class MenuComponent {
   @ViewChild('fileSelector') fileSelector!: ElementRef;
   private breakpointObserver = inject(BreakpointObserver);
 
+  parseError = '';
+
   constructor(protected dataService: DataService) {
   }
 
   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
-                                        .pipe(
-                                          map(result => result.matches),
-                                          shareReplay()
-                                        );
+    .pipe(
+      map(result => result.matches),
+      shareReplay()
+    );
 
   public importData() {
     this.cleanData();
     this.fileSelector.nativeElement.click();
   }
 
-  onFileSelected(event: any): void {
-    const file = event.target.files[0];
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
     if (file) {
-      Papa.parse<Activity>(file, {
-        header: true,
-        dynamicTyping: true,
-        skipEmptyLines: true,
-        step: (results) => {
-          this.dataService.addActivities( Object.assign(new Activity(), results.data));
-        },
-        complete: () => {
-          this.dataService.compute()
-        }
+      this.parseCsvSource(file, () => {
+        input.value = '';
       });
     }
   }
@@ -51,6 +45,29 @@ export class MenuComponent {
   }
 
   cleanData(): void {
-    this.dataService.cleanData()
+    this.dataService.cleanData();
+    this.parseError = '';
+  }
+
+  private parseCsvSource(source: File | string, onDone?: () => void): void {
+    Papa.parse<ActivityCsvRow>(source, {
+      header: true,
+      skipEmptyLines: true,
+      transformHeader: (header) => header.trim(),
+      step: (results) => {
+        if (results.errors?.length) {
+          return;
+        }
+        this.dataService.addActivities(Activity.fromCsvRow(results.data));
+      },
+      complete: () => {
+        this.dataService.compute();
+        onDone?.();
+      },
+      error: () => {
+        this.parseError = 'Échec du parsing CSV.';
+        onDone?.();
+      }
+    });
   }
 }

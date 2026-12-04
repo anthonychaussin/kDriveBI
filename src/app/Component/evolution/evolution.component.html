@@ -1,1 +1,24 @@
-<p>evolution works!</p>
+@if (stats) {
+  <section class="evolution panel" aria-label="Évolution d'activité">
+    <h3>Évolution</h3>
+    <p class="evolution__hint">Relatif au dernier mois / année du jeu filtré (pas au calendrier courant).</p>
+    <div class="evolution__grid">
+      <div>
+        <span class="kpi__label">{{ stats.referenceMonthLabel || 'Dernier mois' }}</span>
+        <div class="kpi__value">{{ stats.activitiesThisMonth | number }}</div>
+        <div class="kpi__delta" [class]="deltaClass(monthDelta)">
+          {{ monthLabel }} vs {{ stats.previousMonthLabel || 'mois préc.' }}
+          ({{ stats.activitesLastMonth | number }})
+        </div>
+      </div>
+      <div>
+        <span class="kpi__label">Année {{ stats.referenceYearLabel || '—' }}</span>
+        <div class="kpi__value">{{ stats.activitiesThisYear | number }}</div>
+        <div class="kpi__delta" [class]="deltaClass(yearDelta)">
+          {{ yearLabel }} vs {{ stats.previousYearLabel || 'année préc.' }}
+          ({{ stats.activitiesLastYear | number }})
+        </div>
+      </div>
+    </div>
+  </section>
+}

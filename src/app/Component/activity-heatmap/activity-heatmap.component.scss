@@ -1,0 +1,43 @@
+.panel-hint {
+  margin: 0 0 0.85rem;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+}
+
+.heatmap {
+  display: grid;
+  grid-template-columns: 2.6rem repeat(24, minmax(0, 1fr));
+  gap: 2px;
+  align-items: stretch;
+}
+
+.heatmap__corner {
+  min-height: 1rem;
+}
+
+.heatmap__hour {
+  font-size: 0.62rem;
+  color: var(--ink-muted);
+  text-align: center;
+  line-height: 1;
+}
+
+.heatmap__day {
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+}
+
+.heatmap__cell {
+  aspect-ratio: 1;
+  min-height: 10px;
+  border-radius: 3px;
+  background: var(--teal-deep);
+}
+
+.heatmap__cell--empty {
+  opacity: 0.08 !important;
+  background: var(--ink);
+}
