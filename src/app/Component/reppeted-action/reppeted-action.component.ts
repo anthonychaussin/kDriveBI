@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, Input, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, Input, OnChanges, SimpleChanges, ViewChild} from '@angular/core';
 import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
 import {MatTableDataSource} from '@angular/material/table';
@@ -8,31 +8,40 @@ import {MatTableDataSource} from '@angular/material/table';
   templateUrl: './reppeted-action.component.html',
   styleUrl: './reppeted-action.component.scss'
 })
-export class ReppetedActionComponent implements AfterViewInit{
+export class ReppetedActionComponent implements AfterViewInit, OnChanges {
   displayedColumns: string[] = ['Description', 'Count'];
-  dataSource: MatTableDataSource<{"Description": string, "Count": number}>;
-  @Input() stats: {} = {};
+  dataSource: MatTableDataSource<{ Description: string; Count: number }>;
+  @Input() stats: Record<string, number> = {};
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
+  private viewReady = false;
 
   constructor() {
-    this.dataSource = new MatTableDataSource<{"Description": string, "Count": number}>([]);
+    this.dataSource = new MatTableDataSource<{ Description: string; Count: number }>([]);
   }
 
   ngAfterViewInit(): void {
-    let statistics = Object.entries(this.stats);
-    if (statistics === null) {
-      this.dataSource = new MatTableDataSource<{"Description": string, "Count": number}>();
-      return;
+    this.viewReady = true;
+    this.refresh();
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['stats'] && this.viewReady) {
+      this.refresh();
     }
-    if (statistics && statistics.length > 0) {
-      let temp = statistics
-        .map(s => Object.assign({}, {"Description": s[0], "Count": s[1] as number}))
-        .filter(s => s.Count > 1)
-        .sort((a,b) => a.Count - b.Count < 0 ? 1 : -1);
-      this.dataSource = new MatTableDataSource(temp);
-      this.dataSource!.paginator = this.paginator;
-      this.dataSource!.sort = this.sort;
-    }
+  }
+
+  private refresh(): void {
+    const rows = Object.entries(this.stats || {})
+      .map(([Description, Count]) => ({
+        Description: Description.trim() ? Description : 'Action · sans chemin',
+        Count: Count as number
+      }))
+      .filter(s => s.Count > 1)
+      .sort((a, b) => b.Count - a.Count);
+
+    this.dataSource = new MatTableDataSource(rows);
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
   }
 }

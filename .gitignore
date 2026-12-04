@@ -69,3 +69,12 @@ node_modules/
 .dataconnect
 public/
 .idea/*
+.angular/
+dist/
+.vscode/
+
+# Exports d’activité kDrive = données personnelles — JAMAIS versionnés ni déployés
+*.csv
+fixtures/*.csv
+!fixtures/README.md
+

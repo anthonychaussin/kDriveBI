@@ -1,0 +1,102 @@
+.kpi__value--compact {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.kpi-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1200px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .kpi-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.empty-state code {
+  font-size: 0.85rem;
+  color: var(--teal-deep);
+}
+
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 9.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.filter-field--grow {
+  flex: 1 1 14rem;
+}
+
+.filter-field input,
+.filter-field select {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  min-height: 2.5rem;
+}
+
+/* Export PDF : masquer dontPrint AVANT mesure/capture (sinon html2canvas
+   ignore le rendu mais le DOM mesuré garde la hauteur → coupes décalées). */
+:host ::ng-deep .is-exporting-pdf {
+  .dontPrint {
+    display: none !important;
+  }
+
+  .panel,
+  .kpi-strip,
+  .dashboard-header,
+  .empty-state,
+  .print-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .panel {
+    margin-bottom: 1.35rem;
+  }
+
+  .dashboard-grid {
+    gap: 1rem;
+  }
+
+  .kpi-strip {
+    margin-bottom: 1.35rem;
+  }
+
+  .mat-mdc-row,
+  .mat-mdc-header-row,
+  tr.mat-mdc-row,
+  tr.mat-mdc-header-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

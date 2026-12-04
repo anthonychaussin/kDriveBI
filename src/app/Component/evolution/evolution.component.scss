@@ -1,0 +1,18 @@
+.evolution__hint {
+  margin: 0 0 0.85rem;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.evolution__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .evolution__grid {
+    grid-template-columns: 1fr;
+  }
+}

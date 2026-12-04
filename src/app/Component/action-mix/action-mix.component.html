@@ -1,0 +1,21 @@
+<section class="panel panel--chart">
+  <h3>Mix d’actions</h3>
+  <p class="panel-hint">
+    Ratio lecture / écriture :
+    <strong>{{ ratioLabel }}</strong>
+  </p>
+  <div class="chart-wrap">
+    <canvas id="actionMixChart" aria-label="Répartition des familles d’actions"></canvas>
+  </div>
+  @if (cohorts.length) {
+    <div class="cohorts">
+      <h4>Cohortes utilisateurs</h4>
+      @for (cohort of cohorts; track cohort.label) {
+        <div class="cohort">
+          <span>{{ cohort.label }}</span>
+          <strong>{{ cohort.count | number }}</strong>
+        </div>
+      }
+    </div>
+  }
+</section>

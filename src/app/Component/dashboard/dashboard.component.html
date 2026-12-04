@@ -1,17 +1,220 @@
-<div class="grid-container" style="padding: 10px" #contentToConvert>
-  <div style="display:flex;justify-content: space-between">
-    <h2>Dashboard</h2>
-    <button mat-stroked-button (click)="convetToPDF()" class="dontPrint">
-          <mat-icon>print</mat-icon>
-          Print
-        </button>
+<div class="dashboard-shell" #contentToConvert>
+  <div class="dashboard-header">
+    <div>
+      <h2>Tableau de bord</h2>
+      @if (hasData) {
+        <p class="dashboard-header__meta">
+          {{ activities.length | number }} / {{ dataService.totalLoaded | number }} événements affichés
+          · {{ stats.users.length | number }} utilisateurs
+          @if (stats.dateFrom) {
+            · {{ stats.dateFrom }} → {{ stats.dateTo }}
+          }
+        </p>
+      } @else {
+        <p class="dashboard-header__meta">Importez un export d’activité kDrive pour démarrer l’analyse.</p>
+      }
+    </div>
+    @if (hasData) {
+      <button
+        mat-stroked-button
+        (click)="convertToPDF()"
+        class="dontPrint"
+        [disabled]="exportingPdf">
+        <mat-icon>print</mat-icon>
+        {{ exportingPdf ? 'Export…' : 'Exporter PDF' }}
+      </button>
+    }
   </div>
-  <div style="display:flex;flex-wrap: wrap">
-  @if (activities.length > 0){
-    <app-all-activities [activities]="activities" style="flex: 1 1 100%;"></app-all-activities>
-    <app-reppeted-action [stats]="dataService.statistics.actionsRepetition" style="flex: 1 1 50%;"></app-reppeted-action>
-    <app-rush-hours [stats]="dataService.statistics.actionsByTime" style="flex: 1 1 50%; margin: auto"></app-rush-hours>
-    <app-reppeted-action-type [stats]="dataService.statistics.actionsByType" style="flex: 1 1 100%;"></app-reppeted-action-type>
+
+  @if (!hasData) {
+    <div class="empty-state panel">
+      <h2>Aucune donnée chargée</h2>
+      <p>
+        Utilisez le menu <strong>Importer CSV</strong>
+        pour charger un export d’activités kDrive (traitement 100&nbsp;% local dans le navigateur).
+      </p>
+      <span class="empty-hint">Menu → Importer CSV</span>
+    </div>
+  } @else {
+    <div class="filters-bar panel dontPrint">
+      <label class="filter-field">
+        <span>Du</span>
+        <input
+          type="date"
+          [value]="filters.dateFrom || ''"
+          [min]="datasetMinDate"
+          [max]="datasetMaxDate"
+          (change)="onDateFromChange($any($event.target).value)">
+      </label>
+      <label class="filter-field">
+        <span>Au</span>
+        <input
+          type="date"
+          [value]="filters.dateTo || ''"
+          [min]="datasetMinDate"
+          [max]="datasetMaxDate"
+          (change)="onDateToChange($any($event.target).value)">
+      </label>
+      <label class="filter-field filter-field--grow">
+        <span>Utilisateur</span>
+        <select [value]="filters.user || ''" (change)="onUserChange($any($event.target).value)">
+          <option value="">Tous</option>
+          @for (user of allUsers; track user) {
+            <option [value]="user">{{ user }}</option>
+          }
+        </select>
+      </label>
+      <label class="filter-field filter-field--grow">
+        <span>Type d’action</span>
+        <select [value]="filters.action || ''" (change)="onActionChange($any($event.target).value)">
+          <option value="">Toutes</option>
+          @for (action of allActions; track action) {
+            <option [value]="action">{{ action }}</option>
+          }
+        </select>
+      </label>
+      <button mat-stroked-button type="button" (click)="resetFilters()">Réinitialiser</button>
+    </div>
+
+    @if (!hasFilteredRows) {
+      <div class="empty-state panel">
+        <h2>Aucun événement sur cette sélection</h2>
+        <p>Élargissez la période ou choisissez un autre utilisateur.</p>
+        <button mat-stroked-button type="button" (click)="resetFilters()">Réinitialiser les filtres</button>
+      </div>
+    } @else {
+      <div class="kpi-strip">
+        <div class="kpi">
+          <span class="kpi__label">Total actions</span>
+          <div class="kpi__value">{{ stats.activityNumber | number }}</div>
+          <div class="kpi__delta kpi__delta--flat">{{ stats.uniqueDescriptions | number }} ressources touchées</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">Utilisateurs</span>
+          <div class="kpi__value">{{ stats.users.length | number }}</div>
+          <div class="kpi__delta kpi__delta--flat">Top : {{ stats.topUser || '—' }}</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">Moy. / jour actif</span>
+          <div class="kpi__value">{{ stats.avgPerDay | number }}</div>
+          <div class="kpi__delta kpi__delta--flat">{{ stats.activeDays | number }} jours actifs</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">{{ stats.referenceMonthLabel || 'Dernier mois' }}</span>
+          <div class="kpi__value">{{ stats.activitiesThisMonth | number }}</div>
+          <div class="kpi__delta" [class]="monthDeltaClass">
+            {{ monthDeltaLabel }} vs {{ stats.previousMonthLabel || 'mois préc.' }}
+          </div>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">Pic horaire</span>
+          <div class="kpi__value">{{ stats.peakHour || '—' }}</div>
+          <div class="kpi__delta kpi__delta--flat">Client : {{ stats.topUserAgent || '—' }}</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">Lecture / écriture</span>
+          <div class="kpi__value kpi__value--compact">
+            {{ stats.readCount | number }} / {{ stats.writeCount | number }}
+          </div>
+          <div class="kpi__delta kpi__delta--flat">
+            Ratio {{ Number.isFinite(stats.readWriteRatio) ? stats.readWriteRatio : '∞' }}
+            · {{ stats.deleteCount | number }} suppressions
+          </div>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">Dossier top</span>
+          <div class="kpi__value kpi__value--compact">{{ stats.topFolder || '—' }}</div>
+          <div class="kpi__delta kpi__delta--flat">{{ stats.topFolderCount | number }} évén. · {{ stats.weekdaySharePct }}% jours ouvrés</div>
+        </div>
+        <div class="kpi">
+          <span class="kpi__label">Collab / sessions</span>
+          <div class="kpi__value">{{ stats.collabPathCount | number }}</div>
+          <div class="kpi__delta kpi__delta--flat">chemins multi-user · {{ stats.sessionCount | number }} sessions</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="span-6">
+          <app-evolution [stats]="stats"></app-evolution>
+        </div>
+        <div class="span-6">
+          <app-actions-by-month [stats]="stats.actionsByMonth"></app-actions-by-month>
+        </div>
+        <div class="span-12">
+          <app-activity-heatmap [cells]="stats.heatmap" [max]="stats.heatmapMax"></app-activity-heatmap>
+        </div>
+        <div class="span-12">
+          <app-path-explorer
+            [insights]="stats.pathInsights"
+            [foldersRead]="stats.topFoldersRead"
+            [foldersWrite]="stats.topFoldersWrite"
+            [topFolder]="stats.topFolder"
+            [topFolderCount]="stats.topFolderCount"
+            [extensions]="stats.topExtensions">
+          </app-path-explorer>
+        </div>
+        <div class="span-12">
+          <app-behavior-insights
+            [weekdayCount]="stats.weekdayCount"
+            [weekendCount]="stats.weekendCount"
+            [weekdaySharePct]="stats.weekdaySharePct"
+            [burstEventCount]="stats.burstEventCount"
+            [sessionCount]="stats.sessionCount"
+            [avgActionsPerSession]="stats.avgActionsPerSession"
+            [trashCount]="stats.trashCount"
+            [restoreCount]="stats.restoreCount"
+            [shareCount]="stats.shareCount"
+            [aclCount]="stats.aclCount"
+            [newUsers]="stats.newUsers"
+            [inactiveUsers]="stats.inactiveUsers"
+            [recurringUserCount]="stats.recurringUserCount"
+            [multiUserPaths]="stats.multiUserPaths"
+            [collabPathCount]="stats.collabPathCount"
+            [topFilesRead]="stats.topFilesRead"
+            [topFilesShared]="stats.topFilesShared">
+          </app-behavior-insights>
+        </div>
+        <div class="span-6">
+          <app-network-insights
+            [locations]="stats.topLocations"
+            [ips]="stats.topIps"
+            [rareIpCount]="stats.rareIpCount"
+            [externalIpCount]="stats.externalIpCount"
+            [clients]="stats.clientFamilies">
+          </app-network-insights>
+        </div>
+        <div class="span-6">
+          <app-action-mix
+            [mix]="stats.actionMix"
+            [cohorts]="stats.userCohorts"
+            [readWriteRatio]="stats.readWriteRatio">
+          </app-action-mix>
+        </div>
+        <div class="span-6">
+          <app-activity-by-user [stats]="stats.actionsByUser"></app-activity-by-user>
+        </div>
+        <div class="span-6">
+          <app-top-paths [paths]="stats.topPaths" [folders]="stats.topFolders"></app-top-paths>
+        </div>
+        <div class="span-6">
+          <app-actions-by-day [stats]="stats.actionsByDay"></app-actions-by-day>
+        </div>
+        <div class="span-6">
+          <app-rush-hours [stats]="stats.actionsByTime"></app-rush-hours>
+        </div>
+        <div class="span-6">
+          <app-reppeted-action-type [stats]="stats.actionsByType"></app-reppeted-action-type>
+        </div>
+        <div class="span-6">
+          <app-top-agents [stats]="stats.agentsByFamily"></app-top-agents>
+        </div>
+        <div class="span-6">
+          <app-reppeted-action [stats]="stats.actionsRepetition"></app-reppeted-action>
+        </div>
+        <div class="span-12">
+          <app-all-activities [activities]="activities"></app-all-activities>
+        </div>
+      </div>
+    }
   }
-  </div>
 </div>

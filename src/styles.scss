@@ -1,26 +1,297 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+:root {
+  --ink: #13202c;
+  --ink-muted: #4a5d6e;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #f4f7fa;
+  --line: rgba(19, 32, 44, 0.1);
+  --teal: #0d8f7f;
+  --teal-deep: #06695e;
+  --amber: #c47a1a;
+  --coral: #c45a42;
+  --sky: #3a7ca5;
+  --radius: 14px;
+  --shadow: 0 12px 40px rgba(19, 32, 44, 0.08);
+  --font-display: "Syne", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --mat-toolbar-container-background-color: var(--ink);
+  --mat-toolbar-container-text-color: #f4f7fa;
+}
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-html, body { height : 100%; }
+html,
+body {
+  height: 100%;
+}
 
-body { margin : 0; font-family : Roboto, "Helvetica Neue", sans-serif; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(13, 143, 127, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(58, 124, 165, 0.16), transparent 50%),
+    linear-gradient(165deg, #e7eef3 0%, #dfe8ee 45%, #e9f1f0 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(19, 32, 44, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 32, 44, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  z-index: 0;
+}
+
+app-root,
+.sidenav-container {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+}
+
+h1,
+h2,
+h3,
+.brand-title {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
 
 h2 {
-  font : 400 1.812rem / 2.25rem Roboto, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(1.6rem, 2.2vw, 2rem) !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
 }
 
 h3 {
-  font : 400 1.25rem / 1.75rem Roboto, sans-serif !important;
+  font-weight: 650 !important;
+  font-size: 1.1rem !important;
+  line-height: 1.35 !important;
+  margin: 0 0 0.85rem !important;
 }
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+.panel {
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.15rem 1.25rem;
+  margin: 0.5rem;
+  min-width: 0;
+}
+
+.panel--chart canvas {
+  max-width: 100%;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.25rem 0 1rem;
+}
+
+@media (max-width: 900px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kpi {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(232, 242, 240, 0.85));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.kpi__label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.kpi__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.kpi__delta {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.kpi__delta--up {
+  color: var(--teal-deep);
+}
+
+.kpi__delta--down {
+  color: var(--coral);
+}
+
+.kpi__delta--flat {
+  color: var(--ink-muted);
+}
+
+.empty-state {
+  margin: 2.5rem auto;
+  max-width: 36rem;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.empty-state h2 {
+  margin-bottom: 0.75rem !important;
+}
+
+.empty-state p {
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  margin: 0 0 1.25rem;
+}
+
+.empty-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(13, 143, 127, 0.12);
+  color: var(--teal-deep);
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.dashboard-shell {
+  padding: 1rem 1.25rem 2rem;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-header__meta {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.span-12 {
+  grid-column: span 12;
+}
+
+.span-6 {
+  grid-column: span 6;
+}
+
+@media (max-width: 960px) {
+  .span-6 {
+    grid-column: span 12;
+  }
+}
+
+.mat-mdc-table {
+  background: transparent !important;
+  width: 100%;
+}
+
+.mat-mdc-header-row {
+  background: rgba(13, 143, 127, 0.08);
+}
+
+.mat-mdc-row:hover {
+  background: rgba(58, 124, 165, 0.06);
+}
+
+.sidenav {
+  width: 240px;
+  background: linear-gradient(180deg, #16303a 0%, #13202c 100%) !important;
+  color: #e8f0f2;
+  border-right: none !important;
+}
+
+.sidenav .mat-toolbar {
+  background: transparent !important;
+  color: #e8f0f2 !important;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.sidenav a.mat-mdc-list-item {
+  color: #d5e4e8 !important;
+  border-radius: 10px;
+  margin: 0.2rem 0.6rem;
+}
+
+.sidenav a.mat-mdc-list-item:hover {
+  background: rgba(13, 143, 127, 0.22) !important;
+}
+
+.mat-toolbar.mat-primary {
+  background: linear-gradient(90deg, #13202c, #1a3a42) !important;
+  color: #f4f7fa !important;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  font-size: 1.25rem;
+}
+
+@media print {
+  .dontPrint,
+  .sidenav,
+  mat-toolbar {
+    display: none !important;
+  }
+
+  .panel,
+  .kpi-strip,
+  .dashboard-header,
+  .empty-state {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  body::before {
+    display: none !important;
+  }
+}

@@ -1,0 +1,21 @@
+<section class="panel panel--chart">
+  <h3>Top chemins</h3>
+  <p class="panel-hint">Ressources les plus citées dans les descriptions.</p>
+  @if (paths.length) {
+    <div class="chart-wrap">
+      <canvas id="topPathsChart" aria-label="Top chemins"></canvas>
+    </div>
+    @if (folders.length) {
+      <ul class="folder-list">
+        @for (folder of folders.slice(0, 5); track folder.label) {
+          <li>
+            <span>{{ folder.label }}</span>
+            <strong>{{ folder.count | number }}</strong>
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <p class="panel-hint">Aucun chemin extractible sur cette sélection.</p>
+  }
+</section>
