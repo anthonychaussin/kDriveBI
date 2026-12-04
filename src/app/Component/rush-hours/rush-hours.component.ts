@@ -2,6 +2,7 @@ import {AfterViewInit, Component, Input, OnChanges, SimpleChanges} from '@angula
 import {Chart, ChartConfiguration} from 'chart.js/auto';
 
 @Component({
+  standalone: false,
   selector: 'app-rush-hours',
   templateUrl: './rush-hours.component.html',
   styleUrl: './rush-hours.component.scss'

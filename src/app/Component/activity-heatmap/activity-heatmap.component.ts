@@ -2,6 +2,7 @@ import {Component, Input} from '@angular/core';
 import {HeatmapCell} from '../../Model/statistics';
 
 @Component({
+  standalone: false,
   selector: 'app-activity-heatmap',
   templateUrl: './activity-heatmap.component.html',
   styleUrl: './activity-heatmap.component.scss'

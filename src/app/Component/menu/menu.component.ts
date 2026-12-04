@@ -6,6 +6,7 @@ import {DataService} from '../../Service/data.service';
 import * as Papa from 'papaparse';
 
 @Component({
+  standalone: false,
   selector: 'app-menu',
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss'

@@ -2,6 +2,7 @@ import {AfterViewInit, Component, Input, OnChanges, SimpleChanges} from '@angula
 import {Chart, ChartConfiguration} from 'chart.js/auto';
 
 @Component({
+  standalone: false,
   selector: 'app-reppeted-action-type',
   templateUrl: './reppeted-action-type.component.html',
   styleUrl: './reppeted-action-type.component.scss'

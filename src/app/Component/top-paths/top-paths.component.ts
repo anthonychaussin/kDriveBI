@@ -3,6 +3,7 @@ import {Chart, ChartConfiguration} from 'chart.js/auto';
 import {NamedCount} from '../../Model/statistics';
 
 @Component({
+  standalone: false,
   selector: 'app-top-paths',
   templateUrl: './top-paths.component.html',
   styleUrl: './top-paths.component.scss'

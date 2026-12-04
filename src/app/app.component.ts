@@ -4,6 +4,7 @@ import {Activity} from './Model/activity';
 import {DataService} from './Service/data.service';
 
 @Component({
+  standalone: false,
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'

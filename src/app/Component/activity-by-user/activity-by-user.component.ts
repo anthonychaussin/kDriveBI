@@ -2,6 +2,7 @@ import {AfterViewInit, Component, Input, OnChanges, SimpleChanges} from '@angula
 import {Chart, ChartConfiguration} from 'chart.js/auto';
 
 @Component({
+  standalone: false,
   selector: 'app-activity-by-user',
   templateUrl: './activity-by-user.component.html',
   styleUrl: './activity-by-user.component.scss'

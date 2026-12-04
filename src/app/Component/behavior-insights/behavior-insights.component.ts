@@ -2,6 +2,7 @@ import {Component, Input} from '@angular/core';
 import {NamedCount} from '../../Model/statistics';
 
 @Component({
+  standalone: false,
   selector: 'app-behavior-insights',
   templateUrl: './behavior-insights.component.html',
   styleUrl: './behavior-insights.component.scss'

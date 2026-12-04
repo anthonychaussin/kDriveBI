@@ -5,6 +5,7 @@ import {MatTableDataSource} from '@angular/material/table';
 import {NamedCount, PathInsight} from '../../Model/statistics';
 
 @Component({
+  standalone: false,
   selector: 'app-path-explorer',
   templateUrl: './path-explorer.component.html',
   styleUrl: './path-explorer.component.scss'

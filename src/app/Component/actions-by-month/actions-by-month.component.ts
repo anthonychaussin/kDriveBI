@@ -2,6 +2,7 @@ import {AfterViewInit, Component, Input, OnChanges, SimpleChanges} from '@angula
 import {Chart, ChartConfiguration} from 'chart.js/auto';
 
 @Component({
+  standalone: false,
   selector: 'app-actions-by-month',
   templateUrl: './actions-by-month.component.html',
   styleUrl: './actions-by-month.component.scss'

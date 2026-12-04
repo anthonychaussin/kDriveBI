@@ -2,6 +2,7 @@ import {Component, Input, OnChanges, SimpleChanges} from '@angular/core';
 import {Statistics} from '../../Model/statistics';
 
 @Component({
+  standalone: false,
   selector: 'app-evolution',
   templateUrl: './evolution.component.html',
   styleUrl: './evolution.component.scss'

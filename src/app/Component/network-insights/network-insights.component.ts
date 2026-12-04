@@ -3,6 +3,7 @@ import {Chart, ChartConfiguration} from 'chart.js/auto';
 import {NamedCount} from '../../Model/statistics';
 
 @Component({
+  standalone: false,
   selector: 'app-network-insights',
   templateUrl: './network-insights.component.html',
   styleUrl: './network-insights.component.scss'

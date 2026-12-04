@@ -5,6 +5,7 @@ import {MatTableDataSource} from '@angular/material/table';
 import {Activity} from '../../Model/activity';
 
 @Component({
+  standalone: false,
   selector: 'app-all-activities',
   templateUrl: './all-activities.component.html',
   styleUrl: './all-activities.component.scss'

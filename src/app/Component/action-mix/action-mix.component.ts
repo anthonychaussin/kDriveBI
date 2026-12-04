@@ -3,6 +3,7 @@ import {Chart, ChartConfiguration} from 'chart.js/auto';
 import {NamedCount} from '../../Model/statistics';
 
 @Component({
+  standalone: false,
   selector: 'app-action-mix',
   templateUrl: './action-mix.component.html',
   styleUrl: './action-mix.component.scss'

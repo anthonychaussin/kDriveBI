@@ -2,6 +2,7 @@ import {AfterViewInit, Component, Input, OnChanges, SimpleChanges} from '@angula
 import {Chart, ChartConfiguration} from 'chart.js/auto';
 
 @Component({
+  standalone: false,
   selector: 'app-top-agents',
   templateUrl: './top-agents.component.html',
   styleUrl: './top-agents.component.scss'

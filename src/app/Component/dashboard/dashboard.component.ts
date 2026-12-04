@@ -9,6 +9,7 @@ type DomRange = { top: number; bottom: number };
 type SoftBreak = { y: number; major: boolean };
 
 @Component({
+  standalone: false,
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss'
