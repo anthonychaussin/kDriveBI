@@ -22,7 +22,7 @@
     "@angular/material": "^22.3.6",
     "@angular/platform-browser": "^22.3.4",
     "@angular/platform-browser-dynamic": "^22.3.4",
-    "@angular/router": "^22.3.2",
+    "@angular/router": "^22.3.4",
     "@types/papaparse": "^5.5.3",
     "chart.js": "^4.6.4",
     "html2canvas": "^1.4.1",
